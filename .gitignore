@@ -1,0 +1,26 @@
+# Compiled Java
+*.class
+out/
+bin/
+build/
+target/
+
+# Jar / package files
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+hs_err_pid*

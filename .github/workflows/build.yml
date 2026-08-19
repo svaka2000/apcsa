@@ -1,0 +1,32 @@
+name: Compile Java
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Compile every .java file
+        run: |
+          shopt -s globstar nullglob
+          files=(**/*.java)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No Java files yet — nothing to compile."
+            exit 0
+          fi
+          echo "Compiling ${#files[@]} file(s):"
+          printf '  %s\n' "${files[@]}"
+          javac -Xlint:all -d out "${files[@]}"
+          echo "All files compiled cleanly."
